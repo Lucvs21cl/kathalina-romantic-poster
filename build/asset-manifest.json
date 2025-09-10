@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/kathalina-romantic-poster/static/css/main.ff4ad199.css",
+    "main.js": "/kathalina-romantic-poster/static/js/main.089e44aa.js",
+    "index.html": "/kathalina-romantic-poster/index.html",
+    "main.ff4ad199.css.map": "/kathalina-romantic-poster/static/css/main.ff4ad199.css.map",
+    "main.089e44aa.js.map": "/kathalina-romantic-poster/static/js/main.089e44aa.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.ff4ad199.css",
+    "static/js/main.089e44aa.js"
+  ]
+}
