@@ -1,0 +1,275 @@
+/* Fondo tipo papel con textura */
+.movie-poster-container {
+  min-height: 100vh;
+  background: #f5f5dc; /* Color papel */
+  background-image: 
+    radial-gradient(circle at 1px 1px, rgba(0,0,0,0.1) 1px, transparent 0);
+  background-size: 20px 20px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-family: 'Arial Black', Arial, sans-serif;
+}
+
+.background-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.1;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.corner-image {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  width: 100px;
+  height: 100px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+  border: 3px solid rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.corner-image:hover {
+  transform: scale(1.1);
+}
+
+/* Efecto de papel envejecido */
+.movie-poster-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, transparent 30%, rgba(0,0,0,0.02) 50%, transparent 70%),
+    linear-gradient(-45deg, transparent 30%, rgba(0,0,0,0.02) 50%, transparent 70%);
+  pointer-events: none;
+}
+
+.movie-poster {
+  max-width: 800px;
+  width: 100%;
+  background: white;
+  border: 8px solid #000;
+  box-shadow: 
+    0 0 0 2px #000,
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 5;
+  animation: posterEntrance 1.5s ease-out;
+}
+
+@keyframes posterEntrance {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotateY(20deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg);
+  }
+}
+
+.poster-header {
+  text-align: center;
+  padding: 30px 20px 20px;
+  background: linear-gradient(180deg, #fff 0%, #f8f8f8 100%);
+  border-bottom: 3px solid #000;
+}
+
+.movie-title {
+  font-size: 4rem;
+  font-weight: 300;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 8px;
+  margin: 0 0 10px 0;
+  text-shadow: 3px 3px 0px #ccc;
+  font-family: 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+  font-style: italic;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+  text-align: center;
+  line-height: 1.2;
+}
+
+@keyframes titleGlow {
+  from {
+    text-shadow: 3px 3px 0px #ccc, 0 0 10px rgba(0,0,0,0.3);
+  }
+  to {
+    text-shadow: 3px 3px 0px #ccc, 0 0 20px rgba(0,0,0,0.5);
+  }
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin: 0;
+  font-style: italic;
+}
+
+.video-container {
+  position: relative;
+  background: #000;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+}
+
+.movie-video {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.1) brightness(0.9);
+}
+
+.poster-footer {
+  padding: 30px 20px;
+  background: linear-gradient(180deg, #f8f8f8 0%, #fff 100%);
+  text-align: center;
+}
+
+.main-quote {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  padding: 20px;
+  border: 2px solid #000;
+  background: #fff;
+  position: relative;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+
+.credits {
+  margin-top: 20px;
+}
+
+.credit-line {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 0;
+  text-shadow: 2px 2px 0px #ccc;
+  font-family: 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+  font-style: italic;
+}
+
+/* Efectos de película vintage */
+.movie-poster::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.03) 50%, transparent 100%),
+    linear-gradient(0deg, transparent 0%, rgba(0,0,0,0.02) 50%, transparent 100%);
+  pointer-events: none;
+  animation: filmGrain 0.1s infinite;
+}
+
+@keyframes filmGrain {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.98; }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .movie-poster-container {
+    padding: 10px;
+  }
+  
+  .movie-title {
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+    font-weight: 300;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+    letter-spacing: 2px;
+  }
+  
+  .movie-video {
+    height: 250px;
+  }
+  
+  .main-quote {
+    font-size: 0.9rem;
+    padding: 15px;
+    letter-spacing: 0.5px;
+  }
+  
+  .credit-line {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+  
+  .corner-image {
+    width: 80px;
+    height: 80px;
+    bottom: 15px;
+    left: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .movie-title {
+    font-size: 2rem;
+    letter-spacing: 2px;
+    font-weight: 300;
+  }
+  
+  .movie-video {
+    height: 200px;
+  }
+  
+  .main-quote {
+    font-size: 0.8rem;
+    padding: 10px;
+  }
+  
+  .credit-line {
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+  
+  .poster-header,
+  .poster-footer {
+    padding: 20px 15px;
+  }
+  
+  .corner-image {
+    width: 70px;
+    height: 70px;
+    bottom: 10px;
+    left: 10px;
+  }
+}
